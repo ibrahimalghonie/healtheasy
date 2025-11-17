@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#28a745">
+    <title>HealthEasy - Hidup Sehat Dimulai Dari Sini</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 7 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    
+    <style>
+        :root {
+            --primary-color: #28a745;
+            --secondary-color: #20c997;
+            --accent-color: #ffc107;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+        }
+        
+        .loading-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .loading-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+        }
+        
+        .bottom-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            color: #6c757d;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+        
+        .bottom-nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .bottom-nav-item i {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .bottom-nav-item span {
+            font-size: 0.75rem;
+            display: block;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding-bottom: 80px;
+            padding-top: 20px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .food-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        
+        .food-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Calculator Card */
+        .calculator-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .result-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        /* Schedule Card */
+        .schedule-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .schedule-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .cart-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-icon">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="loading-text">HealthEasy</div>
+        <div class="mt-3">
+            <div class="spinner-border text-light" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <span class="navbar-brand">
+                <i class="fas fa-heartbeat"></i> HealthEasy
+            </span>
+            <div style="position: relative;">
+                <button class="btn btn-light" onclick="showPage('cart')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <h2 class="mb-4"><i class="fas fa-home"></i> Selamat Datang di HealthEasy</h2>
+            
+            <div class="alert alert-success" role="alert">
+                <i class="fas fa-info-circle"></i> Mulai hidup sehat dengan makanan bergizi dan olahraga teratur!
+            </div>
+            
+            <h4 class="mt-4 mb-3"><i class="fas fa-fire"></i> Kategori Populer</h4>
+            <div class="row">
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="card text-center food-card" onclick="filterCategory('protein')">
+                        <div class="card-body">
+                            <i class="fas fa-drumstick-bite" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            <h6 class="mt-2">Protein</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="card text-center food-card" onclick="filterCategory('sayuran')">
+                        <div class="card-body">
+                            <i class="fas fa-carrot" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                            <h6 class="mt-2">Sayuran</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="card text-center food-card" onclick="filterCategory('biji-bijian')">
+                        <div class="card-body">
+                            <i class="fas fa-bread-slice" style="font-size: 3rem; color: var(--accent-color);"></i>
+                            <h6 class="mt-2">Biji-bijian</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="card text-center food-card" onclick="filterCategory('buah')">
+                        <div class="card-body">
+                            <i class="fas fa-apple-alt" style="font-size: 3rem; color: #dc3545;"></i>
+                            <h6 class="mt-2">Buah</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="mt-4 mb-3"><i class="fas fa-star"></i> Produk Terpopuler</h4>
+            <div class="row" id="popular-products"></div>
+        </div>
+
+        <!-- Meal Plan Page -->
+        <div id="meal-page" class="page">
+            <h2 class="mb-4"><i class="fas fa-utensils"></i> Meal Plan</h2>
+            
+            <div class="mb-3">
+                <select class="form-select" id="category-filter" onchange="filterMeals()">
+                    <option value="semua">Semua Kategori</option>
+                    <option value="protein">Protein</option>
+                    <option value="sayuran">Sayuran</option>
+                    <option value="biji-bijian">Biji-bijian</option>
+                    <option value="buah">Buah</option>
+                </select>
+            </div>
+            
+            <div class="row" id="meal-list"></div>
+        </div>
+
+        <!-- Calculator Page -->
+        <div id="calculator-page" class="page">
+            <h2 class="mb-4"><i class="fas fa-calculator"></i> Kalkulator Kalori</h2>
+            
+            <div class="calculator-card">
+                <h5 class="mb-3">Hitung Kebutuhan Kalori Harian</h5>
+                <form id="calorie-form">
+                    <div class="mb-3">
+                        <label class="form-label">Berat Badan Sekarang (kg)</label>
+                        <input type="number" class="form-control" id="current-weight" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Berat Badan Target (kg)</label>
+                        <input type="number" class="form-control" id="target-weight" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tinggi Badan (cm)</label>
+                        <input type="number" class="form-control" id="height" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Usia (tahun)</label>
+                        <input type="number" class="form-control" id="age" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select class="form-select" id="gender" required>
+                            <option value="">Pilih...</option>
+                            <option value="pria">Pria</option>
+                            <option value="wanita">Wanita</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tingkat Aktivitas</label>
+                        <select class="form-select" id="activity" required>
+                            <option value="">Pilih...</option>
+                            <option value="1.2">Sangat Ringan (jarang olahraga)</option>
+                            <option value="1.375">Ringan (olahraga 1-3 hari/minggu)</option>
+                            <option value="1.55">Sedang (olahraga 3-5 hari/minggu)</option>
+                            <option value="1.725">Berat (olahraga 6-7 hari/minggu)</option>
+                            <option value="1.9">Sangat Berat (atlet)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-calculator"></i> Hitung Kalori
+                    </button>
+                </form>
+                
+                <div id="calorie-result"></div>
+            </div>
+        </div>
+
+        <!-- Schedule Page -->
+        <div id="schedule-page" class="page">
+            <h2 class="mb-4"><i class="fas fa-running"></i> Jadwal Olahraga</h2>
+            
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle"></i> Konsistensi adalah kunci hidup sehat!
+            </div>
+            
+            <div id="schedule-list">
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">Lari Pagi</h5>
+                        <p class="mb-1 text-muted">Senin, Rabu, Jumat</p>
+                        <small class="text-muted">30-45 menit | 06:00 - 07:00</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">Berenang</h5>
+                        <p class="mb-1 text-muted">Selasa, Kamis</p>
+                        <small class="text-muted">45-60 menit | 16:00 - 17:00</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">Angkat Beban</h5>
+                        <p class="mb-1 text-muted">Senin, Rabu, Jumat</p>
+                        <small class="text-muted">45-60 menit | 17:00 - 18:00</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-biking"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">Bersepeda</h5>
+                        <p class="mb-1 text-muted">Sabtu, Minggu</p>
+                        <small class="text-muted">60-90 menit | 07:00 - 09:00</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">Yoga</h5>
+                        <p class="mb-1 text-muted">Setiap Hari</p>
+                        <small class="text-muted">20-30 menit | 06:00 - 06:30</small>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page">
+            <h2 class="mb-4"><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h2>
+            
+            <div id="cart-items"></div>
+            
+            <div class="calculator-card mt-3" id="checkout-section" style="display: none;">
+                <h5 class="mb-3">Detail Pengiriman</h5>
+                <form id="checkout-form">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="customer-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nomor Telepon</label>
+                        <input type="tel" class="form-control" id="customer-phone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Alamat Lengkap</label>
+                        <textarea class="form-control" id="customer-address" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Metode Pembayaran</label>
+                        <select class="form-select" id="payment-method" required>
+                            <option value="">Pilih...</option>
+                            <option value="transfer">Transfer Bank</option>
+                            <option value="cod">Cash on Delivery (COD)</option>
+                            <option value="ewallet">E-Wallet (GoPay/OVO/Dana)</option>
+                            <option value="credit">Kartu Kredit</option>
+                        </select>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h5>Total Pembayaran</h5>
+                        <div class="result-number" id="total-price">Rp 0</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        <i class="fas fa-check-circle"></i> Selesaikan Pesanan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="bottom-nav-item active" onclick="showPage('home')">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </button>
+        <button class="bottom-nav-item" onclick="showPage('meal')">
+            <i class="fas fa-utensils"></i>
+            <span>Meal Plan</span>
+        </button>
+        <button class="bottom-nav-item" onclick="showPage('calculator')">
+            <i class="fas fa-calculator"></i>
+            <span>Kalkulator</span>
+        </button>
+        <button class="bottom-nav-item" onclick="showPage('schedule')">
+            <i class="fas fa-running"></i>
+            <span>Jadwal</span>
+        </button>
+    </div>
+
+    <script>
+        // Data produk makanan
+        const products = [
+            { id: 1, name: 'Dada Ayam Premium', category: 'protein', price: 45000, calories: 165, icon: 'fa-drumstick-bite', unit: 'per 500g' },
+            { id: 2, name: 'Salmon Fillet', category: 'protein', price: 95000, calories: 206, icon: 'fa-fish', unit: 'per 500g' },
+            { id: 3, name: 'Daging Sapi Tanpa Lemak', category: 'protein', price: 120000, calories: 250, icon: 'fa-bacon', unit: 'per 500g' },
+            { id: 4, name: 'Tuna Segar', category: 'protein', price: 75000, calories: 132, icon: 'fa-fish', unit: 'per 500g' },
+            { id: 5, name: 'Telur Organik', category: 'protein', price: 35000, calories: 155, icon: 'fa-egg', unit: 'per 10 butir' },
+            { id: 6, name: 'Oatmeal Premium', category: 'biji-bijian', price: 45000, calories: 389, icon: 'fa-bowl-rice', unit: 'per 500g' },
+            { id: 7, name: 'Quinoa', category: 'biji-bijian', price: 65000, calories: 368, icon: 'fa-seedling', unit: 'per 500g' },
+            { id: 8, name: 'Beras Merah', category: 'biji-bijian', price: 25000, calories: 370, icon: 'fa-bowl-rice', unit: 'per 1kg' },
+            { id: 9, name: 'Granola Sehat', category: 'biji-bijian', price: 55000, calories: 471, icon: 'fa-cookie', unit: 'per 500g' },
+            { id: 10, name: 'Brokoli Segar', category: 'sayuran', price: 20000, calories: 34, icon: 'fa-leaf', unit: 'per 500g' },
+            { id: 11, name: 'Bayam Organik', category: 'sayuran', price: 15000, calories: 23, icon: 'fa-carrot', unit: 'per 500g' },
+            { id: 12, name: 'Wortel', category: 'sayuran', price: 18000, calories: 41, icon: 'fa-carrot', unit: 'per 500g' },
+            { id: 13, name: 'Alpukat', category: 'buah', price: 30000, calories: 160, icon: 'fa-lemon', unit: 'per kg' },
+            { id: 14, name: 'Pisang Cavendish', category: 'buah', price: 25000, calories: 89, icon: 'fa-apple-alt', unit: 'per kg' },
+            { id: 15, name: 'Berry Mix', category: 'buah', price: 75000, calories: 57, icon: 'fa-apple-alt', unit: 'per 500g' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('healthEasyCart')) || [];
+
+        // Initialize
+        window.addEventListener('load', () => {
+            // Animate loading screen
+            anime({
+                targets: '.loading-icon',
+                scale: [0, 1],
+                rotate: '1turn',
+                duration: 1000,
+                easing: 'easeInOutQuad'
+            });
+
+            anime({
+                targets: '.loading-text',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 800,
+                delay: 500,
+                easing: 'easeOutQuad'
+            });
+
+            setTimeout(() => {
+                anime({
+                    targets: '#loading-screen',
+                    opacity: [1, 0],
+                    duration: 500,
+                    easing: 'easeOutQuad',
+                    complete: () => {
+                        document.getElementById('loading-screen').style.display = 'none';
+                    }
+                });
+            }, 2000);
+
+            renderMealList();
+            renderPopularProducts();
+            updateCartBadge();
+            registerServiceWorker();
+        });
+
+        // Page Navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            const navItems = document.querySelectorAll('.bottom-nav-item');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(pageName + '-page').classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if (pageName === 'cart') {
+                renderCart();
+            }
+            
+            anime({
+                targets: '.page.active',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Render Products
+        function renderMealList(filter = 'semua') {
+            const mealList = document.getElementById('meal-list');
+            const filteredProducts = filter === 'semua' ? products : products.filter(p => p.category === filter);
+            
+            mealList.innerHTML = filteredProducts.map(product => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="food-card card">
+                        <div class="position-relative">
+                            <div class="food-card-img">
+                                <i class="fas ${product.icon}"></i>
+                            </div>
+                            <span class="category-badge">${product.calories} kal</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="text-muted mb-2">${product.unit}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="text-success mb-0">Rp ${product.price.toLocaleString('id-ID')}</h5>
+                                <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPopularProducts() {
+            const popularProducts = products.slice(0, 6);
+            const container = document.getElementById('popular-products');
+            
+            container.innerHTML = popularProducts.map(product => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="food-card card">
+                        <div class="position-relative">
+                            <div class="food-card-img">
+                                <i class="fas ${product.icon}"></i>
+                            </div>
+                            <span class="category-badge">${product.calories} kal</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="text-muted mb-2">${product.unit}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="text-success mb-0">Rp ${product.price.toLocaleString('id-ID')}</h5>
+                                <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(category) {
+            document.getElementById('category-filter').value = category;
+            filterMeals();
+            showPage('meal');
+        }
+
+        function filterMeals() {
+            const filter = document.getElementById('category-filter').value;
+            renderMealList(filter);
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartBadge();
+            
+            // Animation
+            anime({
+                targets: '#cart-count',
+                scale: [1, 1.5, 1],
+                duration: 500,
+                easing: 'easeInOutQuad'
+            });
+            
+            // Show toast
+            showToast('success', 'Produk ditambahkan ke keranjang!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    renderCart();
+                }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('healthEasyCart', JSON.stringify(cart));
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const checkoutSection = document.getElementById('checkout-section');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ccc;"></i>
+                        <h4 class="mt-3 text-muted">Keranjang Kosong</h4>
+                        <p class="text-muted">Mulai belanja makanan sehat sekarang!</p>
+                        <button class="btn btn-primary" onclick="showPage('meal')">
+                            <i class="fas fa-utensils"></i> Lihat Produk
+                        </button>
+                    </div>
+                `;
+                checkoutSection.style.display = 'none';
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3" style="font-size: 2rem; color: var(--primary-color);">
+                            <i class="fas ${item.icon}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">${item.name}</h6>
+                            <p class="text-muted mb-1">${item.unit}</p>
+                            <strong class="text-success">Rp ${item.price.toLocaleString('id-ID')}</strong>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-sm btn-outline-primary" onclick="updateQuantity(${item.id}, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="fw-bold">${item.quantity}</span>
+                            <button class="btn btn-sm btn-outline-primary" onclick="updateQuantity(${item.id}, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('total-price').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            checkoutSection.style.display = 'block';
+        }
+
+        // Checkout
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+            const payment = document.getElementById('payment-method').value;
+            
+            const orderData = {
+                customer: { name, phone, address },
+                payment,
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                date: new Date().toISOString()
+            };
+            
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('healthEasyOrders')) || [];
+            orders.push(orderData);
+            localStorage.setItem('healthEasyOrders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartBadge();
+            
+            // Show success
+            showToast('success', 'Pesanan berhasil! Kami akan segera menghubungi Anda.');
+            
+            // Reset form
+            e.target.reset();
+            showPage('home');
+        });
+
+        // Calorie Calculator
+        document.getElementById('calorie-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const currentWeight = parseFloat(document.getElementById('current-weight').value);
+            const targetWeight = parseFloat(document.getElementById('target-weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            
+            // BMR calculation (Mifflin-St Jeor Equation)
+            let bmr;
+            if (gender === 'pria') {
+                bmr = (10 * currentWeight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * currentWeight) + (6.25 * height) - (5 * age) - 161;
+            }
+            
+            // TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * activity;
+            
+            // Calculate calorie goal
+            let calorieGoal;
+            let goalType;
+            if (targetWeight < currentWeight) {
+                calorieGoal = tdee - 500; // Deficit for weight loss
+                goalType = 'menurunkan';
+            } else if (targetWeight > currentWeight) {
+                calorieGoal = tdee + 500; // Surplus for weight gain
+                goalType = 'menaikkan';
+            } else {
+                calorieGoal = tdee; // Maintenance
+                goalType = 'mempertahankan';
+            }
+            
+            const weightDiff = Math.abs(targetWeight - currentWeight);
+            const estimatedWeeks = Math.ceil(weightDiff / 0.5); // 0.5 kg per week
+            
+            document.getElementById('calorie-result').innerHTML = `
+                <div class="result-card">
+                    <h5><i class="fas fa-fire"></i> Hasil Perhitungan</h5>
+                    <div class="result-number">${Math.round(calorieGoal)}</div>
+                    <p class="mb-2">kalori per hari</p>
+                    <hr class="bg-white">
+                    <div class="text-start">
+                        <p class="mb-2"><strong>BMR Anda:</strong> ${Math.round(bmr)} kalori/hari</p>
+                        <p class="mb-2"><strong>TDEE:</strong> ${Math.round(tdee)} kalori/hari</p>
+                        <p class="mb-2"><strong>Tujuan:</strong> ${goalType.charAt(0).toUpperCase() + goalType.slice(1)} ${weightDiff.toFixed(1)} kg</p>
+                        <p class="mb-0"><strong>Estimasi Waktu:</strong> ${estimatedWeeks} minggu</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-lightbulb"></i> <strong>Tips:</strong> Konsumsi makanan bergizi seimbang dan rutin berolahraga untuk hasil optimal!
+                </div>
+            `;
+            
+            anime({
+                targets: '#calorie-result',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 800,
+                easing: 'easeOutQuad'
+            });
+        });
+
+        // Toast Notification
+        function showToast(type, message) {
+            const toastHtml = `
+                <div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+                    <div class="toast show" role="alert">
+                        <div class="toast-header bg-${type === 'success' ? 'success' : 'danger'} text-white">
+                            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
+                            <strong class="me-auto">HealthEasy</strong>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const toastContainer = document.createElement('div');
+            toastContainer.innerHTML = toastHtml;
+            document.body.appendChild(toastContainer);
+            
+            setTimeout(() => {
+                toastContainer.remove();
+            }, 3000);
+        }
+
+        // Service Worker Registration
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE_NAME = 'healtheasy-v1';
+                    const urlsToCache = [
+                        '/',
+                        '/index.html'
+                    ];
+
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(() => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            }
+            
+            // Create manifest
+            const manifest = {
+                name: 'HealthEasy',
+                short_name: 'HealthEasy',
+                description: 'Aplikasi Makanan Sehat & Kalkulator Kalori',
+                start_url: '/',
+                display: 'standalone',
+                background_color: '#28a745',
+                theme_color: '#28a745',
+                icons: [
+                    {
+                        src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><text y="410" font-size="350">💚</text></svg>',
+                        sizes: '512x512',
+                        type: 'image/svg+xml'
+                    }
+                ]
+            };
+            
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            document.getElementById('manifest-placeholder').href = manifestUrl;
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
